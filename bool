@@ -1,0 +1,9 @@
+# Sharpendabot State File
+# Created: 2026-11-30T22:43:01Z
+# Commit: 8f5f3d2
+# 
+# Trigger commands:
+# - "throw" : Trigger HTML→DSL conversion
+# - "regenerate" : Force regeneration
+# - "sync" : Encode YML state back to .fs
+# - "clean" : Skip execution, just cleanup
