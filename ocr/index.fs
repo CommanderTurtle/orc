@@ -164,8 +164,117 @@ let page =
                                 str "Choices, bounded counts, strings and box references"
                             ]
                         ]
-                        tag "textarea" [ _id "schema"; attr "aria-label" "Structured form JSON"; attr "spellcheck" "false" ] [
+                        p [ _id "form-hint" ] [
+                            str "Give each answer a name and say what it can contain. Enter only the fields here; the app adds the"
+                            code [] [
+                                str "form"
+                            ]
+                            str "wrapper."
+                        ]
+                        tag "textarea" [ _id "schema"; attr "aria-label" "Structured form JSON"; attr "aria-describedby" "form-hint"; attr "spellcheck" "false" ] [
                             str "{\"sign\":{\"enum\":[\"stop\",\"yield\",\"speed limit\"]}}"
+                        ]
+                        details [ _id "form-guide" ] [
+                            summary [] [
+                                str "How to write a Mirage form"
+                            ]
+                            p [] [
+                                str "Try a photo of a road sign. Choose"
+                                strong [] [
+                                    str "Sign type"
+                                ]
+                                str ", then"
+                                strong [] [
+                                    str "Analyze"
+                                ]
+                                str ". Under"
+                                strong [] [
+                                    str "Decisions"
+                                ]
+                                str ","
+                                code [] [
+                                    str "sign"
+                                ]
+                                str "is the name you supplied and its value is the model’s choice. Edit the JSON and analyze again to ask different questions about the same photo."
+                            ]
+                            pre [] [
+                                code [] [
+                                    str "{\r\n  \"sign\": { \"enum\": [\"stop\", \"yield\", \"speed limit\"] },\r\n  \"location\": { \"x-source\": \"bbox\", \"x-of\": \"sign\" },\r\n  \"cars\": { \"type\": \"integer\", \"minimum\": 0, \"maximum\": 8 },\r\n  \"sign_text\": { \"type\": \"string\" }\r\n}"
+                                ]
+                            ]
+                            dl [] [
+                                dt [] [
+                                    str "Choice"
+                                ]
+                                dd [] [
+                                    code [] [
+                                        str "enum"
+                                    ]
+                                    str "lists the possible answers. Use distinct labels that can be told apart from the image."
+                                ]
+                                dt [] [
+                                    str "Box"
+                                ]
+                                dd [] [
+                                    code [] [
+                                        str "x-of"
+                                    ]
+                                    str "names an earlier choice field. The box is"
+                                    code [] [
+                                        str "[left, top, right, bottom]"
+                                    ]
+                                    str "on a 0–1000 scale for each image axis, not pixels."
+                                ]
+                                dt [] [
+                                    str "Count"
+                                ]
+                                dd [] [
+                                    str "Set both integer bounds, inclusive. Here"
+                                    code [] [
+                                        str "cars"
+                                    ]
+                                    str "can return 0 through 8."
+                                ]
+                                dt [] [
+                                    str "Text"
+                                ]
+                                dd [] [
+                                    code [] [
+                                        str "string"
+                                    ]
+                                    str "asks for a short answer. For all the visible writing and its boxes instead, use"
+                                    strong [] [
+                                        str "Describe image → Text"
+                                    ]
+                                    str "."
+                                ]
+                            ]
+                            p [] [
+                                str "In the"
+                                strong [] [
+                                    str "JSON"
+                                ]
+                                str "tab, read"
+                                code [] [
+                                    str "form.sign.value"
+                                ]
+                                str "for the answer and"
+                                code [] [
+                                    str "form.sign.probabilities"
+                                ]
+                                str "for the choice scores."
+                                code [] [
+                                    str "\"-\""
+                                ]
+                                str "is the abstention option; a"
+                                code [] [
+                                    str "null"
+                                ]
+                                str "choice means no label was selected. Scores are estimates, so check the image when choices are close."
+                            ]
+                            a [ _href "https://cactuscompute.com/blog/mirage#give-it-a-decision-to-make"; attr "target" "_blank"; attr "rel" "noopener noreferrer" ] [
+                                str "Cactus’s worked stop-sign example ↗"
+                            ]
                         ]
                     ]
                     details [ _id "advanced" ] [

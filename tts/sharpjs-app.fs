@@ -8,9 +8,8 @@ let file = """import {
 } from "./speech/speech.js";
 import {
   languages,
+  prepareTranslation,
   translationPrompt,
-  translationTools,
-  validatedRequest,
 } from "./speech/translation.js";
 const $ = (id) => document.getElementById(id);
 let engine,
@@ -443,7 +442,9 @@ $("use-translation").onclick = () => {
 };
 for (const id of ["from", "to"]) {
   for (const [value, label] of languages) $(id).add(new Option(label, value));
-  $(id).value = settings[id] || (id === "from" ? "detect" : "en");
+  $(id).value = languages.some(([code]) => code === settings[id])
+    ? settings[id]
+    : id === "from" ? "detect" : "en";
   $(id).onchange = () => {
     settings[id] = $(id).value;
     persist();
@@ -466,13 +467,8 @@ $("translate-run").onclick = () => {
   }
   void run(async (e, signal) => {
     await e.load("needle");
-    const data = await e.call("request", {
-      text,
-      system,
-      tools: translationTools,
-    });
+    const output = await prepareTranslation(e, { text, from, to, system });
     signal.throwIfAborted();
-    const output = validatedRequest(data, text, from, to);
     requestJSON = JSON.stringify(output, null, 2);
     $("request-json").textContent = requestJSON;
     $("request-output").hidden = false;
