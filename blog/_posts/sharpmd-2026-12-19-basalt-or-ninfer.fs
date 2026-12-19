@@ -25,7 +25,7 @@ The short answer, before the evidence:
 ## First, what's actually in the box
 
 Half of this decision is vocabulary, and two of the words mean different things in the two trees, so
-let me pin them down before I reason about them.
+let me pin them down before I reason about them. See my classic comparison on the switch from 27B to FN, after <a href="https://a.shel.sh/#ss:.Za~k(!($;RVPsbGrr2RPW5h_On8Inn4_yeX23wIy'fZS!" target="_blank">the invention of strata</a> - and - <a href="https://a.shel.sh/#ss:Sx5_3jh:UZeX];89?MylxV6.b9kR1?(rAlvZDf__&cN.1,3+OD#" target="_blank">a dirty overview of dflash2.</a>
 
 ### The two engines
 
@@ -185,7 +185,7 @@ experts the pinned block can't hold now *stay* in host memory, locked (`--expert
 ## 64 GB turns out to be the floor class
 
 I also wanted to know whether my RAM is the bottleneck, i.e. whether I'm "leaving machine on the
-table". Basalt publishes runs by machine class — `upstream/main:docs/community/runs/qwen3.8-flash-next/` 
+table". Basalt publishes runs by machine class — `upstream/main:docs/community/runs/qwen3.8-flash-next/`
 
 (preset `community-1`, drafting on, int8 KV, token-weighted):
 
@@ -214,9 +214,9 @@ Two different questions, and the answer splits on them.
 > payloads"
 
 — even with a converter that preserves every payload. Placement differs (ninfer's planner; its MTP
-uses the full draft head, not Basalt's vocab-subset; scaled experts take the GGUF vector/matrix route, not the fused one), and both engines flip near-tie argmaxes. Basalt's own single-chunking-change experiment measured a top-1 disagreement with a mean KLD of **0.0008** over 65,535 tokens and **0.0005** over 122,879, with 64/64 top-1 matches 
+uses the full draft head, not Basalt's vocab-subset; scaled experts take the GGUF vector/matrix route, not the fused one), and both engines flip near-tie argmaxes. Basalt's own single-chunking-change experiment measured a top-1 disagreement with a mean KLD of **0.0008** over 65,535 tokens and **0.0005** over 122,879, with 64/64 top-1 matches
 (`upstream/main:docs/precision/qwen38-flash-next.md:71`) — my first pass quoted `KLD mean 0.0032, max 0.038, one word different in 64 greedy tokens at 65K`,
-which is the **0.2.x** measurement of that same experiment and five times too pessimistic. 
+which is the **0.2.x** measurement of that same experiment and five times too pessimistic.
 Use the current numbers. Cross-engine drift will still be larger than a chunking nudge, and it compounds in free-running text.
 
 So: same checkpoint, same flags, greedy → the same answer most of the time, diverging at near ties; seeded sampling → same distribution, different draw sequence after the first divergence.
@@ -292,7 +292,7 @@ Which is why I'm upgrading the tree anyway — and it isn't the rebase chore the
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/monthly_2x.png)
 
-[[stencil joins fal, privite equity: the good ending]](https://stencil.so/blog/joining-fal)
+[[stencil joins fal, private equity: the good ending]](https://stencil.so/blog/joining-fal)
 
 """
 
