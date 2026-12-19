@@ -45,7 +45,7 @@ shipped &mdash; plus the off-grid life around it. Three markers are in play:
 </ul>
 """
 
-let tail = """<p class="ev-sources">Dates are UTC. Post dates come from the Jekyll frontmatter of each published article; repo launch dates come from GitHub creation records; life events were recovered from memory and cross-checked against the public record. Last checked 2026-09-12.</p>
+let tail = """<p class="ev-sources">Dates are UTC. Post dates come from the Jekyll frontmatter of each published article; repo launch dates come from GitHub creation records; life events were recovered from memory and cross-checked against the public record. Last checked 2026-12-19.</p>
 """
 
 let render() = head + calendarBlock() + "\n\n## The Ledger\n\n" + calendarHtml() + tail
