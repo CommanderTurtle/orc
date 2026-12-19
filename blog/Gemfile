@@ -1,6 +1,9 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.3"
+# Ruby 3.4 stopped loading bigdecimal itself, and liquid 4 (which jekyll pins)
+# still requires it, so bundler has to be told to install it.
+gem "bigdecimal"
 
 # Minima theme - using the specific commit that vllm uses
 gem "minima", github: "jekyll/minima", ref: "5ce4006d175e6e5278bb63a0aad1a85e3bf2370b"

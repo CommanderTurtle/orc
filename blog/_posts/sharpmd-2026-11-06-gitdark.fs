@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261106GitdarkMd
+﻿module Bl0g.Posts.N20261106GitdarkMd
 
 let file = """---
 layout: post
@@ -33,6 +33,8 @@ Ten years ago `.gitinclude` was a joke because the files it would have tracked w
 
 So the tool ships an agent-facing surface, not just a CLI: a `SKILL.md` you drop into the agent's skills directory, plus README instructions written for a model that has to decide, unprompted, whether a file belongs in the private history. That is a different documentation problem than writing for a human who already knows the answer, and it is why the November 6 public commit came with *Update README.md with Agent Information* rather than a feature.
 
+One bookkeeping note, because the calendar and the commit graph disagree here: **the repository is public on November 6 and its first commit is dated October 22.** Two weeks of a tool existing with nobody to break it. If you are reconstructing anyone's month from repository creation dates alone, that fortnight is what you lose.
+
 ## What denvit is still for
 
 The scrubber did not get deleted. If a secret is already in history you still want a surgical tool, and the private history makes that safer rather than harder: you can archive the pre-fix state before rewriting anything. denvit is the emergency lane; gitdark is the reason you take fewer trips down it.
@@ -47,7 +49,7 @@ Both are PowerShell, both are unglamorous, and neither has a star count worth me
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/simulation_2x.png)
 
-[[does anyone actually want their ignored files versioned]](https://github.com/CommanderTurtle/gitdark/blob/main/SKILL.md)
+[[the lucky owners of the .ai subdomain]](https://www.gov.ai/)
 
 """
 

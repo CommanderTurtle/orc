@@ -1,4 +1,4 @@
-module EventsCalendar
+﻿module EventsCalendar
 
 type Receipt = {
     Date: string
@@ -53,12 +53,17 @@ let private receipts: Receipt list = [
     postRow "2026-09-12" "context-mode: The Other Half of the Context Problem" "/blog/2026-09-12-context-mode/"
     postRow "2026-10-26" "omarsket: Rebuilding the Macro Engine for a Desktop That Refuses to Be Poked" "/blog/2026-10-26-omarsket/"
     postRow "2026-10-30" "vitality: I Thought a Stateful JS Converter Would Be Easy" "/blog/2026-10-30-vitality-vit-bank/"
+    postRow "2026-10-31" "Seventeen Repositories in Seventeen Days: What October Actually Shipped" "/blog/2026-10-31-nine-repos-in-ten-days/"
     postRow "2026-11-06" "gitdark: .gitinclude, Unironically" "/blog/2026-11-06-gitdark/"
+    postRow "2026-11-06" "Set-Clipboard Is a Dead, Non-Erroring Cmdlet on Wayland" "/blog/2026-11-06-powershell-wayland-clipboard/"
+    postRow "2026-11-07" "One Listing Landed in 106 Minutes, the Other Took Three and a Half Days and a Unix Socket" "/blog/2026-11-07-two-plugin-listings/"
     postRow "2026-11-29" "archive--camofox-browser: The Browsing Stack You Can Actually Audit" "/blog/2026-11-29-camofox-browser/"
+    postRow "2026-11-30" "Two Merges in Four Days: November on the Inference Trees" "/blog/2026-11-30-two-merges-in-four-days/"
     postRow "2026-12-01" "ppocr-wasm and speakingwasm: OCR and Speech With No Backend to Own" "/blog/2026-12-01-static-wasm-ocr-speech/"
     postRow "2026-12-07" "Wingman: One Feature, Nine Repos, Twenty-Seven Minutes of Opening PRs" "/blog/2026-12-07-wingman-craft-apps/"
     postRow "2026-12-14" "Ten Merges, Seventeen Upstreams, and the First One Was a File Manager" "/blog/2026-12-14-merge-trail/"
-    postRow "2026-12-16" "mm-tools: What a Model Add Day Actually Costs" "/blog/2026-12-16-mm-tools-model-adds/"
+    postRow "2026-12-17" "mm-tools: What a Model Add Day Actually Costs" "/blog/2026-12-17-mm-tools-model-adds/"
+    postRow "2026-12-18" "persephone: A Stable Line Cut in Twenty-Seven Hours" "/blog/2026-12-18-persephone-stable-line/"
     postRow "2026-12-19" "Basalt or ninfer: A Weekend Checking Whether The Other Engine Finally Won" "/blog/2026-12-19-basalt-or-ninfer/"
     // Repository launches (dates from GitHub creation records; the two blank Skyrim forks are excluded)
     repoRow "2026-02-21" "hacker-turtle" "Hacker is a Jekyll theme for GitHub Pages"
@@ -86,6 +91,7 @@ let private receipts: Receipt list = [
     repoRow "2026-08-14" "firebending" "you're the /v1/chat/completions"
     repoRow "2026-08-24" "seamingly-epic" "A native rust program built for 8192x8192 (or higher) grid seamline removal for Nvidia Pixel DiT."
     repoRow "2026-08-27" "localflame" "A native DSH web-search/web-query patch for locally hosted Firecrawl"
+    repoRow "2026-09-02" "a-pages" "Published output of the link surface at a.shel.sh (deploy-link)"
     repoRow "2026-09-02" "ln.kr" "A static previewer inspired by ha.mr compression"
     repoRow "2026-09-02" "mk.it" "Make.It, inspired by convert.to.it, adding markdown combination, OCR, and extra conversion additions"
     repoRow "2026-09-02" "omarchy-webapp-shell" "usage of plugin store requires omarchy? Why not just webapp?"
@@ -108,7 +114,12 @@ let private receipts: Receipt list = [
     repoRow "2026-10-30" "omarchy-alienware" "Fork -- chr0nzz -- omarchy-alienware"
     repoRow "2026-11-01" "decisive-basalt" "My fork adding /v1/decision and /v1/systemone to Basalt - kept up to date with main (see branches)"
     repoRow "2026-11-06" "gitdark" "The dark side of git. Add .gitinclude to a repo unironically."
+    repoRow "2026-11-14" "llm-pages" "Published output of the llm site (deploy-llm)"
+    repoRow "2026-11-14" "mllm-pages" "Published output of the mllm site (deploy-mllm)"
+    repoRow "2026-11-14" "ocr-pages" "Published output of the ocr site (deploy-ocr)"
+    repoRow "2026-11-14" "tts-pages" "Published output of the tts site (deploy-tts)"
     repoRow "2026-11-29" "craft-libs" "Adds Wingman to Rust libraries for the Craft Apps"
+    repoRow "2026-11-30" "screw-pages" "Published output of the screw site (deploy-screw)"
     repoRow "2026-12-01" "speakingwasm" "wasm up some speech with cactus and bark!"
     repoRow "2026-12-01" "helium" "Fork -- imputnet--helium; per-profile sensor and location configuration"
     // Life events (recovered from memory, cross-checked against the public record)

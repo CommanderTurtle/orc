@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261214MergeTrailMd
+﻿module Bl0g.Posts.N20261214MergeTrailMd
 
 let file = """---
 layout: post
@@ -8,7 +8,7 @@ date: 2026-12-14 04:00:00 +0000
 tags: [pull-requests, ninfer, basalt, omafile, omarchy, open-source, c++]
 ---
 
-I opened **29 pull requests across 19 repositories** this quarter, **27 of them against the 17 I do not own**, and **10 of those got merged** — 12 in total, counting the two I merged into my own forks. Every number here comes off the GitHub search API as I write this on December 19: pull requests I created since October 1, split by whether the repository is mine, and "merged" meaning somebody else's mainline now carries my commit. The interesting part is not the ratio. The interesting part is that the first merge — the first time somebody else put my code into a mainline, ever — was not the C++ inference engine. It was a file-manager quality-of-life PR about network shares.
+I opened **29 pull requests across 19 repositories** this quarter, **27 of them against the 17 I do not own**, and **10 of those got merged** — 12 in total, counting the two I merged into my own forks. Every number here comes off the GitHub search API as I write this on December 19: pull requests I created since October 1, split by whether the repository is mine, and "merged" meaning somebody else's mainline now carries my commit. The ratio is the least interesting thing in that table. What I keep is the first merge — the first time somebody else put my code into a mainline, ever — was not the C++ inference engine. It was a file-manager quality-of-life PR about network shares.
 
 ## What actually merged
 
@@ -29,9 +29,15 @@ Seven merges into [omafile](https://github.com/chr0nzz/omarchy-omafile), the Oma
 
 #61 is my favourite of the set: it wires [linkoder](https://github.com/CommanderTurtle/linkoder) — the LnKr/MkIt API and CLI I only open-sourced in October — into the file manager's share path. Two of my repos, one PR, merged.
 
+**There is an eighth closed pull request and it is not in that table.** [The upstream closed-PR list](https://github.com/chr0nzz/omarchy-omafile/pulls?q=is%3Apr+is%3Aclosed+author%3ACommanderTurtle) says eight, seven merged: [#60](https://github.com/chr0nzz/omarchy-omafile/pull/60), *add `7zip` as an optional package*, opened December 3 and **closed unmerged on December 10**, the same day its two siblings merged. I found that by reading the upstream list rather than my own fork, which matters more than it sounds: the fork's default branch had drifted by then, so the fork was no longer a truthful ledger of what I had contributed. When a fork's `main` diverges, the only honest record of the contribution is the pull-request list on the repository you do not control.
+
+The reason eight PRs were cheap is mechanical and worth stealing. In the fork, **every add got its own branch** — `feat/nas-patch`, `feat/file-extension-sorting`, `feat/conflicts-and-tabs`, `feat/link-creation-`, `feat/security-tab-smart-perms`, `feat/recent-qol`, `feat/7zip`, `feat/linkoder` — one branch per question a maintainer can answer alone. That is also why the turnaround column looks like it does: a branch that is one concern can be reviewed in a train ride, and `~6 h` for #54 is what that buys.
+
+The 7zip rejection is not a loss, it is a fork in the road. Two weeks before that PR, [mk.it](https://github.com/CommanderTurtle/mk.it) had taken *filter ffmpeg testing muxers and 7z executable formats* (Nov 15); two days after it, linkoder's Rust history opened with *Vendor 7-Zip 26.06 WASM; range the npm dependencies* (Dec 8). The file manager did not want another optional package, so the archive support went into the tooling I own instead — where nobody has to agree with me to ship it.
+
 ## The engine trail is slower, and it should be
 
-[decisive-ninfer](https://github.com/CommanderTurtle/decisive-ninfer) was created **October 9** and I opened [Neroued/ninfer #387](https://github.com/Neroued/ninfer/pull/387) the same evening: *feat(jev): parallel-decision making through /v1/decision &amp; /v1/systemone.* It is **still open**. That is the original upstream, the research tree, and a PR that changes a serving surface is a hard thing to land there. It is not a slight; it is the correct amount of caution about arithmetic in somebody else's engine.
+[decisive-ninfer](https://github.com/CommanderTurtle/decisive-ninfer) was created **October 9** and I opened [Neroued/ninfer #387](https://github.com/Neroued/ninfer/pull/387) the same evening: *feat(jev): parallel-decision making through /v1/decision &amp; /v1/systemone.* It is **still open**. That is the original upstream, the research tree, and a PR that changes a serving surface is a hard thing to land there. That is the correct amount of caution about arithmetic in somebody else's engine.
 
 [decisive-basalt](https://github.com/CommanderTurtle/decisive-basalt) followed on **November 1** with [jesdga95/basalt #206](https://github.com/jesdga95/basalt/pull/206), *Simulate Jev with local inference*. Eight commits, reviewed, **closed unmerged on November 8**. Fine. Basalt's own `CONTRIBUTING` says a change that does not win does not get merged, and a server-side decision surface on a Blackwell-only fast path is exactly the kind of thing that has to prove itself before it goes in. The work did not disappear — it lives in the branch trees (below) and it shipped three times over in ninfer-all instead.
 
@@ -67,7 +73,7 @@ Ten merges is ten more than last quarter, and one of them said *"network share s
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/helicopter_tree_trimming_2x.png)
 
-[[does a maintainer merge the small pr before the impressive one]](https://github.com/chr0nzz/omarchy-omafile/pull/52)
+[[the scientist blogger who shaped Azure and AWS]](https://lamport.org/)
 
 """
 

@@ -127,7 +127,7 @@ see the determinism note below for why I had to walk my own wording back.
 
 ## Then I went looking for the benchmark that would settle it
 
-Both repos publish single-5090 numbers for my exact model. Here they are, because the interesting part is how little they decide.
+Both repos publish single-5090 numbers for my exact model. Here they are, and the useful part is how little they decide.
 
 Single RTX 5090, Flash-Next GSQ-RCO IQ3\_S, experts in host RAM:
 
@@ -292,7 +292,7 @@ Which is why I'm upgrading the tree anyway — and it isn't the rebase chore the
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/monthly_2x.png)
 
-[[why does everyone keep rewriting the same inference engine]](https://github.com/ggml-org/llama.cpp)
+[[stencil joins fal, privite equity: the good ending]](https://stencil.so/blog/joining-fal)
 
 """
 

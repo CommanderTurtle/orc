@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261129CamofoxBrowserMd
+﻿module Bl0g.Posts.N20261129CamofoxBrowserMd
 
 let file = """---
 layout: post
@@ -65,7 +65,7 @@ It is still called `archive--`. I have stopped correcting myself on it.
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/tiny_squirrels_2x.png)
 
-[[how often should you re-audit a dependency tree]](https://github.com/advisories)
+[[is capitalism mid or are we mid]](https://www.youtube.com/watch?v=4FZy1lBNykA)
 
 """
 

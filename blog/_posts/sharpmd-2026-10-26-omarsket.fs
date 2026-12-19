@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261026OmarsketMd
+﻿module Bl0g.Posts.N20261026OmarsketMd
 
 let file = """---
 layout: post
@@ -27,7 +27,7 @@ That last one is the interesting one. A virtual keyboard can report *keysyms* or
 
 ## One control socket, two ways to be driven
 
-Nothing about the engine listens on a port. The surface is a control socket, and the thing that makes it worth running under an agent stack is [macrohelp](https://github.com/CommanderTurtle/macrohelp) on the other end of it — keyboard-first for me, `macrohelp-httpd` on `127.0.0.1:7777` for the model. That HTTP daemon is not a web service; it is one hop on loopback, and it terminates into the same Registry Hub workflow the keybinds use.
+Nothing about the engine listens on a port. The surface is a control socket, and the thing that makes it worth running under an agent stack is [macrohelp](https://github.com/CommanderTurtle/macrohelp) on the other end of it — keyboard-first for me, `macrohelp-httpd` on `127.0.0.1:7777` for the model. That HTTP daemon is one hop on loopback and nothing more, terminating into the same Registry Hub workflow the keybinds use.
 
 The desktop-computer surface [persephone](https://github.com/CommanderTurtle/persephone) exposes on top of that is deliberately one flat function — no nested menu, no route table, no secrets in the arguments:
 
@@ -45,7 +45,7 @@ A model that can call that function can operate the desktop, and a model that ca
 
 `apps/persephone/DESKTOP.md` documents both, and both are honest about the trust boundary.
 
-**Option A — a Docker image with a fake screen.** Build with `--build-context macrohelp=... --build-context omarsket=...`, pin the reference sources (Macrohelp `3e301bc`, Omarsket `ea5e782`), and the image brings Chrome from Google's signed amd64 APT repository. The desktop runs unprivileged under **Xvfb and Openbox with an Omarsket X11 worker** instead of demanding Wayland on the host, the profile sets `"network": "none"`, and the container gets one guest process. That is the whole containment story: no network, one function, source hashes you can rebuild.
+**Option A — a Docker image with a fake screen.** Build with `--build-context macrohelp=... --build-context omarsket=...`, pin the reference sources (Macrohelp `3e301bc`, Omarsket `ea5e782`), and the image brings Chrome from Google's signed amd64 APT repository. The desktop runs unprivileged under **Xvfb and Openbox with an Omarsket X11 worker** instead of demanding Wayland on the host, the profile sets `"network": "none"`, and the container gets one guest process. The containment story fits on one line: no network, one function, source hashes you can rebuild.
 
 **Option B — a disposable Omarchy VM.** KVM/QEMU with a virtio disk and a single virtio serial port at 1280×800, a non-root account that starts Hyprland, and Macrohelp plus Omarsket installed normally. The only channel in and out is one JSON line per action: **no SSH, no clipboard integration, no host display, no shared directory and no TCP listener.** This is the option that gets *native* Omarsket input, which matters because Option A is testing an X11 shim of the thing you shipped.
 
@@ -67,7 +67,7 @@ Physical key identity is fixed; *layout* fidelity is not — a schedule that typ
 
 None of that is a reason to go back. The box types on itself now, an agent can drive it through one flat function, and the whole path from a schedule to a keystroke fits in one repo I maintain. That was not possible on Wayland in September.
 
-[github.com/CommanderTurtle/omarsket](https://github.com/CommanderTurtle/omarsket) · [github.com/CommanderTurtle/Wayland-automation](https://github.com/CommanderTurtle/Wayland-automation) · [github.com/CommanderTurtle/macrohard-webui](https://github.com/CommanderTurtle/macrohard-webui) · [github.com/CommanderTurtle/persephone](https://github.com/CommanderTurtle/persephone)
+[Omarsket on the Plugins Store](https://plugins.omarchy.org/plugin.html?id=omarsket) · [The Wayland Problem, Solved](https://github.com/CommanderTurtle/Wayland-automation) · [Macrohelp's WebUI](https://app.shel.sh/macro) · [Macrohelp on the Plugins Store](https://plugins.omarchy.org/plugin.html?id=macrohelp)
 
 ---
 
@@ -75,7 +75,7 @@ None of that is a reason to go back. The box types on itself now, an agent can d
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/siege_engine_2x.png)
 
-[[why does wayland make global key injection so hard]](https://wayland.app/protocols/virtual-keyboard-unstable-v1)
+[[the true story of the demon core]](https://www.youtube.com/watch?v=9FEFGlBZBwg)
 
 """
 

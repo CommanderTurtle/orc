@@ -104,7 +104,7 @@ The model is live on HuggingFace: `sHEL1562/gemma-4-A4B-it-MoE-HERETIC-nvfp4-bla
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/planetary_science_2x.png)
 
-[[why is florida building so many datacenters]](https://www.datacenterdynamics.com/en/news/44-million-sq-ft-data-center-campus-gets-zoning-approval-in-fort-meade-florida/)
+[[why is florida building so many datacenters]](https://www.colocationamerica.com/colocation/1u-colocation)
 
 """
 

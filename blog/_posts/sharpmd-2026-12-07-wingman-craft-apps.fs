@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261207WingmanCraftAppsMd
+﻿module Bl0g.Posts.N20261207WingmanCraftAppsMd
 
 let file = """---
 layout: post
@@ -44,7 +44,7 @@ That changes how a contribution lands. A PR into photocraft is one thread in a r
 | pdfcraft | 38 |
 | craft-ai-integrations | 17 |
 
-Nearly identical counts is not a coincidence — it is what one feature looks like when you refuse to ship it as a screenshot. Every app got the same treatment: the endpoint probe, the assistant surface, the fallback when nothing is listening on 8000, and a build that does not regress for people who have never heard of a local model.
+Nearly identical counts are what one feature looks like when you refuse to ship it as a screenshot. Every app got the same treatment: the endpoint probe, the assistant surface, the fallback when nothing is listening on 8000, and a build that does not regress for people who have never heard of a local model.
 
 ## Then the shared-library PR got closed, which was the correct outcome
 
@@ -66,7 +66,7 @@ Nine PRs is a lot of threads to answer one at a time. It is also the only way a 
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/metacleaner_2x.png)
 
-[[is one feature worth nine pull requests]](https://github.com/storytold/gridcraft/pull/4857)
+[[spinning in ascii]](https://www.youtube.com/watch?v=-BhcQURVjJg)
 
 """
 

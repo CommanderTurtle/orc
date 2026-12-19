@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261030VitalityVitBankMd
+﻿module Bl0g.Posts.N20261030VitalityVitBankMd
 
 let file = """---
 layout: post
@@ -69,7 +69,7 @@ What came out of it is still worth it. Every static harness in the orbit is a wr
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/earth_sized_planets_2x.png)
 
-[[is it cheating to wrap a bundler in a bundler]](https://vite.dev/guide/)
+[[the lead researcher for the manhattan project v2]](https://en.wikipedia.org/wiki/Jakub_Pachocki)
 
 """
 

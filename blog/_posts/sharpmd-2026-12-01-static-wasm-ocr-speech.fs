@@ -1,4 +1,4 @@
-module Bl0g.Posts.N20261201StaticWasmOcrSpeechMd
+﻿module Bl0g.Posts.N20261201StaticWasmOcrSpeechMd
 
 let file = """---
 layout: post
@@ -24,7 +24,7 @@ There is a shape these projects all take: a capability everybody assumes needs a
 
 The [llm harness](/blog/2026-09-02-llm/) already shipped OCR, on tesseract WASM plus the anydoc readers. It works, and it reads like a 2010s OCR engine: confident on a scanned page, unhelpful on a screenshot with a table in it. ppocr-wasm exists because Paddle's detection-plus-recognition pipeline is a different instrument — it finds boxes first, then reads them, which is what you need for interface screenshots, dense PDFs and anything with layout you care about. The cost is stated in the repo's own description: heavier. WebGPU is the escape valve, because the CPU path is a demo and the GPU path is usable.
 
-That is the whole architecture argument, and it is not subtle. The page is still one origin, no account, no proxy and no telemetry; the model just happens to want a `GPUCanvasContext` and will tell you when it cannot get one.
+That is the architecture argument, and it was never subtle. The page is still one origin, no account, no proxy and no telemetry; the model just happens to want a `GPUCanvasContext` and will tell you when it cannot get one.
 
 ## Two speech models in one tab
 
@@ -52,7 +52,7 @@ No backend means no uptime to promise, no key to rotate, no queue to drain. Just
 
 ![xkcd of the day](https://imgs.xkcd.com/comics/home_advice_2x.png)
 
-[[can you really run an OCR model in one browser tab]](https://ocr.shel.sh)
+[[quake written in entirely css]](https://github.com/layoutit/polycss)
 
 """
 
